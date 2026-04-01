@@ -29,7 +29,10 @@ app.post('/register', (req, res) => {
     const checkSql = "SELECT * FROM users WHERE email = ?";
     
     db.query(checkSql, [email], (err, result) => {
-        if (err) return res.status(500).json({ error: "Lỗi database" });
+        if (err) {
+            console.log(err);
+            return res.status(500).json({ error: "Lỗi database" });
+        }
         if (result.length > 0) return res.status(400).json({ error: "Email đã tồn tại" });
         
         const insertSql = "INSERT INTO users (name, email, password) VALUES (?, ?, ?)";
